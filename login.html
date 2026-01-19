@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="fr" data-bs-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tokomi--Wapi--TV</title>
+
+    <!-- Bootstrap 5 avec thème dark personnalisé -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #8B5CF6;
+            --primary-dark: #7C3AED;
+            --primary-light: #A78BFA;
+            --secondary: #10B981;
+            --dark: #0F172A;
+            --darker: #0A0F1E;
+            --light: #E2E8F0;
+            --gray: #94A3B8;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            --gradient: linear-gradient(135deg, #63587b 0%, #2b1a50 100%);
+            --gradient-hover: linear-gradient(135deg, #A78BFA 0%, #8B5CF6 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Background animé */
+        .bg-animated {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(245, 158, 11, 0.05) 0%, transparent 50%);
+        }
+
+        /* Navbar Premium */
+        .navbar-premium {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+            padding: 1.2rem 0;
+        }
+
+        .navbar-brand {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 2rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-link {
+            color: var(--gray) !important;
+            font-weight: 500;
+            margin: 0 0.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--light) !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding: 6rem 0 4rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #E2E8F0 0%, #A78BFA 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            line-height: 1.6;
+        }
+
+        /* Cards d'authentification */
+        .auth-cards-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .auth-card {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            height: 100%;
+        }
+
+        .auth-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow:
+                0 20px 40px rgba(139, 92, 246, 0.15),
+                0 0 0 1px rgba(139, 92, 246, 0.1);
+        }
+
+        .auth-card.featured {
+            border: 2px solid var(--primary);
+            background: rgba(15, 23, 42, 0.9);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, rgba(207, 200, 223, 0.2) 0%, rgba(16, 185, 129, 0.1) 100%);
+            border-bottom: 1px solid rgba(139, 92, 246, 0.3);
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+
+        .card-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-subtitle {
+            color: var(--gray);
+            font-size: 1rem;
+            margin-bottom: 0;
+        }
+
+        .card-body {
+            padding: 2.5rem;
+        }
+
+        /* Boutons Premium */
+        .btn-premium {
+            background: var(--gradient);
+            border: none;
+            color: white;
+            padding: 1rem 2rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-premium::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-hover);
+            transition: left 0.4s ease;
+            z-index: -1;
+        }
+
+        .btn-premium:hover::before {
+            left: 0;
+        }
+
+        .btn-premium:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(139, 92, 246, 0.3);
+        }
+
+        .btn-outline-premium {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 1rem 2rem;
+            font-weight: 600;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-premium:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(139, 92, 246, 0.2);
+        }
+
+        /* Avantages */
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 2rem 0;
+        }
+
+        .feature-list li {
+            padding: 0.8rem 0;
+            color: var(--gray);
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        /* Séparateur */
+        .separator {
+            text-align: center;
+            position: relative;
+            margin: 2.5rem 0;
+        }
+
+        .separator span {
+            background: rgba(15, 23, 42, 0.7);
+            padding: 0 1.5rem;
+            color: var(--gray);
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .separator::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.3), transparent);
+        }
+
+        /* Boutons réseaux sociaux */
+        .social-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-btn {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1rem;
+            color: var(--light);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+
+        .social-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .social-btn.google {
+            color: #EA4335;
+        }
+
+        .social-btn.facebook {
+            color: #1877F2;
+        }
+
+        .social-btn.twitter {
+            color: #1DA1F2;
+        }
+
+        /* Formulaires */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            color: var(--light);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-control {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            padding: 1rem 1.2rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--primary);
+            color: var(--light);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Badge premium */
+        .badge-premium {
+            background: var(--gradient);
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        .footer-premium {
+            margin-top: 5rem;
+            padding: 3rem 0;
+            background: rgba(10, 15, 30, 0.7);
+            border-top: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        /* Animation d'entrée */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .delay-1 {
+            animation-delay: 0.1s;
+            opacity: 0;
+        }
+
+        .delay-2 {
+            animation-delay: 0.2s;
+            opacity: 0;
+        }
+
+        .delay-3 {
+            animation-delay: 0.3s;
+            opacity: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .social-buttons {
+                flex-direction: column;
+            }
+
+            .card-body {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background animé -->
+    <div class="bg-animated"></div>
+
+    <!-- Navigation Premium -->
+    <nav class="navbar navbar-expand-lg navbar-premium">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-crown me-2"></i>TOKOMI WAPI TV <sup class="text-warning"> </sup>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fas fa-bars text-light"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            <i class="fas fa-home me-1"></i>Accueil
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="actualité.html">
+                            <i class="fas fa-film me-1"></i>Actualité
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">
+                            <i class="fas fa-broadcast-tower me-1"></i>Apropos
+                        </a>
+                    </li>
+                   
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="hero-title animate-fade-in-up">
+                L'Excellence a notre chaine
+            </h1>
+            <p class="hero-subtitle animate-fade-in-up delay-1">
+                Accédez instantanément à notre collection premium de contenus exclusifs.
+                Aucune authentification requise pour commencer votre expérience d'élite.
+            </p>
+        </div>
+    </section>
+
+    <!-- Section Authentification -->
+    <div class="auth-cards-container">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Option 1: Accès Instantané (Par défaut) -->
+                <div class="col-lg-6">
+                    <div class="auth-card featured animate-fade-in-up delay-1">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <h3 class="card-title">Accès Instantané</h3>
+                            <p class="card-subtitle">Commencez sans attendre</p>
+                        </div>
+                        <div class="card-body">
+                            <div class="badge-premium">
+                                <i class="fas fa-star me-2"></i>RECOMMANDÉ
+                            </div>
+
+                            <p class="text-light mb-4">
+                                Profitez immédiatement de notre sélection de contenus gratuits.
+                                Aucune création de compte nécessaire.
+                            </p>
+
+                            <div class="feature-list">
+                                <li>Accès instantané aux contenus gratuits</li>
+                                <li>Navigation complète sans restrictions</li>
+                                <li>Interface premium optimisée</li>
+                                <li>Aucune donnée personnelle requise</li>
+                                <li>Qualité vidéo HD automatique</li>
+                            </div>
+
+                            <button class="btn-premium w-100 mb-3" onclick="startFreeAccess()">
+                                <i class="fas fa-play me-2"></i>
+                                COMMENCER MAINTENANT
+                            </button>
+
+                            <p class="text-center text-gray small">
+                                Vous pouvez créer un compte plus tard pour sauvegarder vos préférences
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Option 2: Complet (Inscription/Connexion) -->
+                <div class="col-lg-6">
+                    <div class="auth-card animate-fade-in-up delay-2">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <h3 class="card-title">Expérience Complète</h3>
+                            <p class="card-subtitle">Pour une personnalisation totale</p>
+                        </div>
+                        <div class="card-body">
+                            <!-- Onglets -->
+                            <div class="nav nav-pills mb-4" role="tablist">
+                                <button class="nav-link active w-50" id="login-tab" data-bs-toggle="pill"
+                                    data-bs-target="#login">
+                                    <i class="fas fa-sign-in-alt me-2"></i>Connexion
+                                </button>
+                                <button class="nav-link w-50" id="register-tab" data-bs-toggle="pill"
+                                    data-bs-target="#register">
+                                    <i class="fas fa-user-plus me-2"></i>Inscription
+                                </button>
+                            </div>
+
+                            <div class="tab-content">
+                                <!-- Connexion -->
+                                <div class="tab-pane fade show active" id="login" role="tabpanel">
+                                    <form id="loginForm">
+                                        <div class="form-group">
+                                            <label class="form-label">
+                                                <i class="fas fa-envelope"></i>
+                                                Email ou Téléphone
+                                            </label>
+                                            <input type="text" class="form-control"
+                                                placeholder="ossedoro@gmail.com" required>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="form-label">
+                                                <i class="fas fa-lock"></i>
+                                                Mot de passe
+                                            </label>
+                                            <input type="password" class="form-control" placeholder="Votre mot de passe"
+                                                required>
+                                        </div>
+
+                                        <div class="form-check mb-4">
+                                            <input class="form-check-input" type="checkbox" id="rememberMe">
+                                            <label class="form-check-label" for="rememberMe">
+                                                Se souvenir de moi
+                                            </label>
+                                            <a href="#" class="text-primary float-end small">Mot de passe oublié ?</a>
+                                        </div>
+
+                                        <button type="submit" class="btn-premium w-100 mb-3">
+                                            <i class="fas fa-sign-in-alt me-2"></i>
+                                            SE CONNECTER
+                                        </button>
+                                    </form>
+
+                                    <div class="separator">
+                                        <span>Ou continuer avec</span>
+                                    </div>
+
+                                    <div class="social-buttons">
+                                        <button class="social-btn google">
+                                            <i class="fab fa-google"></i>
+                                            Google
+                                        </button>
+                                        <button class="social-btn facebook">
+                                            <i class="fab fa-facebook-f"></i>
+                                            Facebook
+                                        </button>
+                                        <button class="social-btn twitter">
+                                            <i class="fab fa-twitter"></i>
+                                            Twitter
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Inscription -->
+                                <div class="tab-pane fade" id="register" role="tabpanel">
+                                    <form id="registerForm">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="form-label">
+                                                        <i class="fas fa-user"></i>
+                                                        Prénom
+                                                    </label>
+                                                    <input type="text" class="form-control" placeholder="Votre prénom"
+                                                        required>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="form-label">
+                                                        <i class="fas fa-user"></i>
+                                                        Nom
+                                                    </label>
+                                                    <input type="text" class="form-control" placeholder="Votre nom"
+                                                        required>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="form-label">
+                                                <i class="fas fa-envelope"></i>
+                                                Email
+                                            </label>
+                                            <input type="email" class="form-control" placeholder="oseedoro@gmail.com"
+                                                required>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="form-label">
+                                                <i class="fas fa-phone"></i>
+                                                Téléphone (optionnel)
+                                            </label>
+                                            <input type="tel" class="form-control" placeholder="+216 5555 0359">
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="form-label">
+                                                        <i class="fas fa-lock"></i>
+                                                        Mot de passe
+                                                    </label>
+                                                    <input type="password" class="form-control"
+                                                        placeholder="Mot de passe" required>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="form-label">
+                                                        <i class="fas fa-lock"></i>
+                                                        Confirmation
+                                                    </label>
+                                                    <input type="password" class="form-control" placeholder="Confirmer"
+                                                        required>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-check mb-4">
+                                            <input class="form-check-input" type="checkbox" id="acceptTerms" required>
+                                            <label class="form-check-label small" for="acceptTerms">
+                                                J'accepte les
+                                                <a href="#" class="text-primary">conditions d'utilisation</a>
+                                                et la
+                                                <a href="#" class="text-primary">politique de confidentialité</a>
+                                            </label>
+                                        </div>
+
+                                        <button type="submit" class="btn-premium w-100 mb-3">
+                                            <i class="fas fa-user-plus me-2"></i>
+                                            CRÉER MON COMPTE
+                                        </button>
+                                    </form>
+
+                                    <div class="separator">
+                                        <span>Ou s'inscrire avec</span>
+                                    </div>
+
+                                    <div class="social-buttons">
+                                        <button class="social-btn google">
+                                            <i class="fab fa-google"></i>
+                                            Google
+                                        </button>
+                                        <button class="social-btn facebook">
+                                            <i class="fab fa-facebook-f"></i>
+                                            Facebook
+                                        </button>
+                                        <button class="social-btn twitter">
+                                            <i class="fab fa-twitter"></i>
+                                            Twitter
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-premium">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h5 class="mb-3">
+                        <i class="fas fa-crown me-2 text-warning"></i>
+                        TOKOMI WAPI<sup class="text-warning">TV</sup>
+                    </h5>
+                    <p class="text-gray small mb-0">
+                        © 2024 Tokomi wapi tv. Tous droits réservés.<br>
+                        L'excellence des actions pour une expérience d'élite.
+                    </p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="d-flex gap-3 justify-content-md-end mt-3 mt-md-0">
+                        <a href="#" class="text-gray text-decoration-none small">
+                            <i class="fas fa-shield-alt me-1"></i> Confidentialité
+                        </a>
+                        <a href="#" class="text-gray text-decoration-none small">
+                            <i class="fas fa-file-contract me-1"></i> Conditions
+                        </a>
+                        <a href="#" class="text-gray text-decoration-none small">
+                            <i class="fas fa-question-circle me-1"></i> Aide
+                        </a>
+                        <a href="#" class="text-gray text-decoration-none small">
+                            <i class="fas fa-phone me-1"></i> Contact
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap & Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // ================================
+// SYSTÈME D'AUTHENTIFICATION LiveTV
+// ================================
+const LiveTV = {
+
+    currentUser: null,
+
+    // INITIALISATION
+    init() {
+        console.log(
+            '%c🎬 LiveTV Premium - Auth System Ready',
+            'color:#8B5CF6;font-size:16px;font-weight:bold;'
+        );
+
+        this.setupEventListeners();
+        this.checkSession();
+    },
+
+    // VÉRIFIER SESSION EXISTANTE
+    checkSession() {
+        const savedUser = localStorage.getItem('liveTV_user');
+        if (savedUser) {
+            this.currentUser = JSON.parse(savedUser);
+        }
+    },
+
+    // =====================
+    // CONNEXION → INDEX
+    // =====================
+    login(email, password) {
+
+        // Simulation connexion réussie
+        this.currentUser = {
+            id: Date.now(),
+            firstName: 'Jean',
+            lastName: 'Dupont',
+            email,
+            subscription: 'premium',
+            isGuest: false,
+            avatar: 'https://randomuser.me/api/portraits/men/32.jpg'
+        };
+
+        localStorage.setItem('liveTV_user', JSON.stringify(this.currentUser));
+
+        this.showMessage(
+            `Bienvenue ${this.currentUser.firstName} 🎉 Redirection en cours...`,
+            'success'
+        );
+
+        // ✅ REDIRECTION VERS INDEX
+        setTimeout(() => {
+            window.location.replace("rendez-vous.html");
+        }, 1200);
+    },
+
+    // =====================
+    // INSCRIPTION → LOGIN
+    // =====================
+    register(userData) {
+
+        // Simulation création du compte
+        this.currentUser = {
+            id: Date.now(),
+            firstName: userData.firstName,
+            lastName: userData.lastName,
+            email: userData.email,
+            subscription: 'free',
+            isGuest: false,
+            avatar: `https://randomuser.me/api/portraits/${
+                Math.random() > 0.5 ? 'men' : 'women'
+            }/${Math.floor(Math.random() * 50)}.jpg`
+        };
+
+        localStorage.setItem('liveTV_user', JSON.stringify(this.currentUser));
+
+        this.showMessage(
+            `<h5>🎉 Compte créé avec succès !</h5>
+             <p class="mb-0">Veuillez vous connecter.</p>`,
+            'success'
+        );
+
+        // ✅ BASCULE AUTOMATIQUE VERS LOGIN
+        setTimeout(() => {
+            const loginTabBtn = document.getElementById("login-tab");
+            if (loginTabBtn) {
+                new bootstrap.Tab(loginTabBtn).show();
+            }
+
+            // Pré-remplir l'email dans le login
+            const loginEmail = document.getElementById("loginEmail");
+            if (loginEmail) {
+                loginEmail.value = userData.email;
+            }
+
+            // Reset formulaire register
+            document.getElementById("registerForm")?.reset();
+
+        }, 1200);
+    },
+
+    // =====================
+    // EVENTS
+    // =====================
+    setupEventListeners() {
+
+        // LOGIN FORM
+        document.getElementById("loginForm")?.addEventListener("submit", e => {
+            e.preventDefault();
+            const email = e.target[0].value;
+            const password = e.target[1].value;
+
+            if (email && password) {
+                this.login(email, password);
+            }
+        });
+
+        // REGISTER FORM
+        document.getElementById("registerForm")?.addEventListener("submit", e => {
+            e.preventDefault();
+
+            const userData = {
+                firstName: e.target[0].value,
+                lastName: e.target[1].value,
+                email: e.target[2].value,
+                phone: e.target[3].value,
+                password: e.target[4].value
+            };
+
+            if (userData.firstName && userData.lastName && userData.email) {
+                this.register(userData);
+            }
+        });
+    },
+
+    // =====================
+    // MESSAGE UI
+    // =====================
+    showMessage(text, type = "info") {
+
+        let container = document.getElementById("messageContainer");
+        if (!container) {
+            container = document.createElement("div");
+            container.id = "messageContainer";
+            container.style.cssText = `
+                position:fixed;
+                top:20px;
+                right:20px;
+                z-index:9999;
+                width:350px;
+            `;
+            document.body.appendChild(container);
+        }
+
+        const alert = document.createElement("div");
+        alert.className = "alert alert-dismissible fade show";
+        alert.style.cssText = `
+            background:${type === "success"
+                ? "linear-gradient(135deg,#10B981,#059669)"
+                : "linear-gradient(135deg,#8B5CF6,#7C3AED)"};
+            color:#fff;
+            border-radius:12px;
+            box-shadow:0 10px 25px rgba(0,0,0,.2);
+        `;
+
+        alert.innerHTML = `
+            <div class="d-flex align-items-center">
+                <i class="fas fa-${type === "success" ? "check-circle" : "info-circle"} me-3"></i>
+                <div>${text}</div>
+                <button class="btn-close btn-close-white ms-auto" data-bs-dismiss="alert"></button>
+            </div>
+        `;
+
+        container.appendChild(alert);
+
+        setTimeout(() => {
+            alert.classList.remove("show");
+            setTimeout(() => alert.remove(), 300);
+        }, 4000);
+    }
+};
+
+// INIT
+document.addEventListener("DOMContentLoaded", () => {
+    LiveTV.init();
+});
+
+    </script>
+</body>
+
+</html>

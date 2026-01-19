@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tokomi wapi tv</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <!-- Custom CSS -->
+    <!-- Video.js CSS -->
+    <link href="https://vjs.zencdn.net/8.6.1/video-js.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style6.css">
+    <style>
+        :root {
+            /* Palette principale - Blanc foncé, bleu ciel, bleu de nuit */
+            --primary: #2575fc;
+            --primary-dark: #1a5fd8;
+            --secondary: #6a11cb;
+            --primary-light: #07162e;
+            --primary-dark: #2c5282;
+            
+            /* Accents dorés pour l'élégance (conservés) */
+            --accent-gold: #d4af37;
+            --accent-gold-light: #f4e4b6;
+            --accent-gold-dark: #9c7c1b;
+            
+            /* Couleurs secondaires */
+            --secondary-color: #1a365d;
+            --secondary-light: #2d3748;
+            --secondary-dark: #0f172a;
+            
+            /* NOUVELLES COULEURS POUR NAVBAR ET FOOTER BLANCS */
+            --navbar-bg: #ffffff;
+            --footer-bg: #ffffff;
+            --navbar-text: #1a365d;
+            --footer-text: #1a365d;
+            --navbar-border: #e2e8f0;
+            --footer-border: #e2e8f0;
+            
+            /* Couleurs de fond */
+            --dark-color: #1e293b;
+            --darker-color: #0f172a;
+            --light-color: #f8fafc;
+            --light-gray: #e2e8f0;
+            
+            /* Couleurs d'interface */
+            --success-color: #38a169;
+            --warning-color: #ed8936;
+            --danger-color: #e53e3e;
+            --info-color: #4299e1;
+            
+            /* Couleurs de texte */
+            --text-primary: #1a365d;
+            --text-secondary: #4a5568;
+            --text-muted: #718096;
+            
+            /* Dégradés élégants */
+            --gradient-primary: linear-gradient(135deg, var(--primary), var(--secondary));
+            --gradient-gold: linear-gradient(135deg, var(--accent-gold), #3199b6);
+            --gradient-dark: linear-gradient(135deg, var(--dark-color), var(--secondary-color));
+            --gradient-card: linear-gradient(180deg, rgba(240, 244, 248, 0.1) 0%, rgba(209, 227, 255, 0.05) 100%);
+            
+            /* Effets visuels */
+            --glow-effect: 0 0 20px rgba(37, 117, 252, 0.15);
+            --glow-primary: 0 0 15px rgba(37, 117, 252, 0.1);
+            --glass-effect: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(226, 232, 240, 0.5);
+            
+            /* Polices */
+            --font-primary: 'Poppins', sans-serif;
+            --font-secondary: 'Montserrat', sans-serif;
+            --font-elegant: 'Playfair Display', serif;
+            
+            /* Ombres */
+            --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 24px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.12);
+            --shadow-elegant: 0 10px 30px rgba(0, 0, 0, 0.15);
+            
+            /* Bordures */
+            --border-radius-sm: 6px;
+            --border-radius: 12px;
+            --border-radius-lg: 20px;
+            --border-radius-xl: 30px;
+            
+            /* Transitions */
+            --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            --transition-fast: all 0.2s ease;
+        }
+
+        /* Navigation Élégante - BLANCHE */
+        .navbar {
+            background-color: var(--navbar-bg) !important;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 1.2rem 0;
+            transition: var(--transition-smooth);
+            z-index: 1030;
+            border-bottom: 1px solid var(--navbar-border);
+            box-shadow: var(--shadow-md);
+        }
+
+        .navbar.scrolled {
+            padding: 0.8rem 0;
+            background-color: var(--navbar-bg) !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .brand-text {
+            font-family: var(--font-elegant);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--navbar-text);
+            letter-spacing: 1px;
+        }
+
+        .brand-text .highlight {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+        }
+
+        .brand-text .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--gradient-primary);
+            border-radius: 1px;
+        }
+
+        .navbar-nav .nav-link {
+            color: var(--text-secondary) !important;
+            font-weight: 500;
+            padding: 0.8rem 1.2rem;
+            margin: 0 0.2rem;
+            transition: var(--transition-smooth);
+            border-radius: var(--border-radius);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .navbar-nav .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: var(--transition-smooth);
+            border-radius: 1px;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: var(--primary) !important;
+            background-color: rgba(37, 117, 252, 0.05);
+        }
+
+        .navbar-nav .nav-link:hover::before {
+            width: 70%;
+        }
+
+        .navbar-nav .nav-link.active {
+            color: var(--primary) !important;
+            background-color: rgba(37, 117, 252, 0.1);
+            border: 1px solid rgba(37, 117, 252, 0.2);
+        }
+
+        .navbar-nav .nav-link.active::before {
+            width: 70%;
+            background: var(--gradient-primary);
+        }
+
+
+
+
+        /* SETION HERO*/
+
+
+
+         /* Hero Section Styles */
+    .hero-section {
+        margin-top: 76px; /* Pour compenser la navbar fixe */
+        position: relative;
+    }
+    
+    .carousel {
+        height: 85vh;
+        min-height: 600px;
+        overflow: hidden;
+    }
+    
+    .carousel-item {
+        height: 85vh;
+        min-height: 600px;
+    }
+    
+    .carousel-image {
+        height: 100%;
+        width: 100%;
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .carousel-caption {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        width: 100%;
+        max-width: 1200px;
+        padding: 0 20px;
+    }
+    
+    .hero-tag {
+        display: inline-block;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        padding: 8px 24px;
+        border-radius: 50px;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 30px;
+        animation: fadeInUp 0.8s ease;
+    }
+    
+    .hero-title {
+        font-family: var(--font-elegant);
+        font-size: 3.5rem;
+        font-weight: 700;
+        color: white;
+        margin-bottom: 20px;
+        line-height: 1.2;
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+        animation: fadeInUp 1s ease 0.2s both;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.5rem;
+        color: rgba(255, 255, 255, 0.9);
+        max-width: 700px;
+        margin: 0 auto 40px;
+        line-height: 1.6;
+        animation: fadeInUp 1s ease 0.4s both;
+    }
+    
+    .hero-btn {
+        display: inline-flex;
+        align-items: center;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        padding: 16px 40px;
+        border-radius: 50px;
+        font-size: 18px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        animation: fadeInUp 1s ease 0.6s both;
+        box-shadow: 0 10px 30px rgba(37, 117, 252, 0.3);
+    }
+    
+    .hero-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(37, 117, 252, 0.4);
+        color: white;
+    }
+    
+    .carousel-indicators {
+        bottom: 40px;
+    }
+    
+    .carousel-indicators button {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        margin: 0 8px;
+        background-color: rgba(255, 255, 255, 0.5);
+        border: none;
+    }
+    
+    .carousel-indicators button.active {
+        background-color: white;
+        transform: scale(1.2);
+    }
+    
+    .carousel-control-prev,
+    .carousel-control-next {
+        width: 60px;
+        height: 60px;
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        top: 50%;
+        transform: translateY(-50%);
+        margin: 0 20px;
+        backdrop-filter: blur(10px);
+        transition: all 0.3s ease;
+    }
+    
+    .carousel-control-prev:hover,
+    .carousel-control-next:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+    }
+    
+    .carousel-control-prev {
+        left: 20px;
+    }
+    
+    .carousel-control-next {
+        right: 20px;
+    }
+    
+    /* Animations */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 992px) {
+        .hero-title {
+            font-size: 2.8rem;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+        }
+        
+        .carousel,
+        .carousel-item {
+            height: 70vh;
+            min-height: 500px;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .hero-title {
+            font-size: 2.2rem;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.1rem;
+            padding: 0 15px;
+        }
+        
+        .hero-btn {
+            padding: 14px 30px;
+            font-size: 16px;
+        }
+        
+        .carousel,
+        .carousel-item {
+            height: 60vh;
+            min-height: 400px;
+        }
+        
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 50px;
+            height: 50px;
+            margin: 0 10px;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .hero-title {
+            font-size: 1.8rem;
+        }
+        
+        .hero-subtitle {
+            font-size: 1rem;
+        }
+        
+        .hero-btn {
+            padding: 12px 25px;
+            font-size: 14px;
+        }
+        
+        .carousel-indicators {
+            bottom: 20px;
+        }
+        
+        .carousel,
+        .carousel-item {
+            height: 50vh;
+            min-height: 300px;
+        }
+    }
+        /* Personnalisation du dropdown menu pour le thème blanc */
+        .dropdown-menu {
+            background-color: white;
+            border: 1px solid var(--navbar-border);
+            border-radius: var(--border-radius);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-elegant);
+            padding: 0.5rem;
+        }
+
+        .dropdown-item {
+            color: var(--text-secondary);
+            padding: 0.8rem 1rem;
+            border-radius: var(--border-radius-sm);
+            transition: var(--transition-fast);
+        }
+
+        .dropdown-item:hover {
+            background-color: rgba(37, 117, 252, 0.1);
+            color: var(--primary);
+        }
+
+        .btn-live {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: var(--border-radius-xl);
+            font-weight: 600;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.5px;
+            box-shadow: var(--glow-primary);
+        }
+
+        .btn-live::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-live:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(37, 117, 252, 0.3);
+        }
+
+        .btn-live:hover::before {
+            left: 100%;
+        }
+
+        .pulse-dot {
+            position: absolute;
+            top: 50%;
+            left: 15px;
+            transform: translateY(-50%);
+            width: 10px;
+            height: 10px;
+            background-color: var(--secondary-dark);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 10px rgba(44, 82, 130, 0.8);
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: translateY(-50%) scale(1);
+                box-shadow: 0 0 0 0 rgba(44, 82, 130, 0.7);
+            }
+            50% {
+                transform: translateY(-50%) scale(1.1);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(44, 82, 130, 0);
+            }
+            100% {
+                transform: translateY(-50%) scale(1);
+                box-shadow: 0 0 0 0 rgba(44, 82, 130, 0);
+            }
+        }
+
+        /* CONTENU */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8f9ff 0%, #f0f2f8 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            position: relative;
+            color: var(--dark);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray);
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+        }
+
+        /* GRID UNIFORME - TOUTES LES CARTES DE MÊME TAILLE */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .news-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* Image avec hauteur fixe pour uniformité */
+        .news-image {
+            position: relative;
+            overflow: hidden;
+            height: 220px;
+            flex-shrink: 0;
+        }
+
+        .news-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .news-card:hover .news-image img {
+            transform: scale(1.05);
+        }
+
+        .news-category {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--primary);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            z-index: 2;
+        }
+
+        /* Contenu uniforme */
+        .news-content {
+            padding: 1.8rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .news-date {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .news-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+            color: var(--dark);
+        }
+
+        .news-excerpt {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+            line-height: 1.6;
+        }
+
+        /* Pied de carte uniforme */
+        .news-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .news-author {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .author-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .author-name {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .btn-read-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.3rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(37, 117, 252, 0.2);
+            white-space: nowrap;
+        }
+
+        .btn-read-more:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37, 117, 252, 0.3);
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            padding: 1rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--border-radius);
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.4s ease;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            padding: 2.5rem 2.5rem 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .modal-close:hover {
+            background: var(--light-gray);
+            color: var(--dark);
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .modal-meta {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .modal-body {
+            padding: 2.5rem;
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: var(--border-radius-sm);
+            margin-bottom: 2rem;
+        }
+
+        .modal-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #444;
+        }
+
+        .modal-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Footer Élégant - BLANC */
+        .footer {
+            background: var(--footer-bg) !important;
+            padding: 5rem 0 2rem;
+            border-top: 1px solid var(--footer-border);
+            position: relative;
+            color: var(--footer-text);
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+        }
+
+        .footer-title {
+            font-size: 1.3rem;
+            margin-bottom: 1.8rem;
+            font-weight: 600;
+            color: var(--footer-text);
+            position: relative;
+            padding-bottom: 0.8rem;
+        }
+
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--gradient-primary);
+        }
+
+        .footer-links {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .footer-contact {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .footer-contact li {
+            margin-bottom: 1.2rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .footer-contact i {
+            color: var(--primary);
+            width: 20px;
+        }
+
+        .btn-outline-light {
+            border-radius: var(--border-radius);
+            padding: 0.6rem 1.5rem;
+            border-color: var(--light-gray);
+            color: var(--text-secondary);
+        }
+
+        .btn-outline-light:hover {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background-color: white;
+            color: var(--text-secondary);
+            border-radius: 50%;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            border: 1px solid var(--light-gray);
+            font-size: 1.2rem;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-3px);
+            background: var(--gradient-primary);
+            color: white;
+            border-color: transparent;
+            box-shadow: var(--glow-effect);
+        }
+
+        .footer-divider {
+            border-color: var(--light-gray);
+            margin: 3rem 0;
+            opacity: 0.5;
+        }
+
+        .footer-copyright {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .language-selector .form-select {
+            background-color: white;
+            color: var(--footer-text);
+            border: 2px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            padding: 0.5rem 2.5rem 0.5rem 1rem;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%234a5568' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+        }
+
+        .language-selector .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.25rem rgba(37, 117, 252, 0.25);
+        }
+
+        #backToTop {
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        #backToTop:hover {
+            color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .footer-brand {
+            padding: 25px 0;
+        }
+
+        .brand-box {
+            background: white;
+            padding: 18px 25px;
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid var(--light-gray);
+        }
+
+        .brand-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.1);
+        }
+
+        .brand-icon {
+            font-size: 42px;
+            color: var(--primary);
+            background: rgba(37, 117, 252, 0.1);
+            padding: 15px;
+            border-radius: 50%;
+        }
+
+        .brand-text {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--footer-text);
+            text-transform: uppercase;
+        }
+
+        .brand-text .highlight {
+            color: var(--primary);
+            text-shadow: 0 0 10px rgba(37, 117, 252, 0.3);
+        }
+
+        .btn-dark {
+            background-color: var(--footer-text);
+            border-color: var(--footer-text);
+        }
+
+        .btn-dark:hover {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* Responsive design */
+        @media (max-width: 1100px) {
+            .news-grid {
+                grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .news-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+                gap: 1.5rem;
+            }
+
+            .news-content {
+                padding: 1.5rem;
+            }
+
+            .news-image {
+                height: 200px;
+            }
+
+            .modal-content {
+                max-height: 95vh;
+            }
+
+            .modal-title {
+                font-size: 1.8rem;
+            }
+
+            .modal-body {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .news-content {
+                padding: 1.2rem;
+            }
+
+            .news-image {
+                height: 180px;
+            }
+
+            .news-title {
+                font-size: 1.3rem;
+            }
+
+            .news-footer {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .btn-read-more {
+                align-self: flex-end;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header & Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-satellite-dish me-2"></i>
+                <span class="brand-text">TOKOMI<span class="highlight"> <b></b>WAPI</span> <b></b>TV</span>
+            </a>
+
+            <!-- Live Badge (visible seulement quand live en cours) -->
+            <div class="live-badge d-none" id="liveBadge">
+                <span class="live-dot"></span>
+                Toko Koma
+            </div>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#"><i class="fas fa-home me-1"></i>Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about1.html"><i class="fas fa-users me-1"></i>
+                            Qui sommes-nous?</a>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="programmesDropdown" role="button"
+                            data-bs-toggle="dropdown">
+                            <i class="fas fa-tv me-1"></i>Programmes
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-landmark me-2"></i>Politique</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-comments me-2"></i>Débats</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-futbol me-2"></i>Football</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-paint-brush me-2"></i>Culture</a>
+                            </li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-music me-2"></i>Musique</a></li>
+                            <li><a class="dropdown-item" href="page1.html"><i class="fas fa-newspaper me-2"></i>Actualités</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-broadcast-tower me-1"></i>Direct</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-play-circle me-1"></i>Replay</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn-rdv" href="login.html"><i class="fas fa-calendar-alt me-1"></i>Prendre
+                            RDV</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+
+    <!-- Hero Section avec Carousel -->
+<section class="hero-section">
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+        <!-- Indicateurs -->
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="3"></button>
+        </div>
+        
+        <!-- Slides -->
+        <div class="carousel-inner">
+            <!-- Slide 1 - Politique -->
+            <div class="carousel-item active">
+                <div class="carousel-image" style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1551135049-8a33b2d7c5b1?auto=format&fit=crop&w=1920&h=800&q=80');">
+                    <div class="carousel-caption">
+                        <div class="hero-tag">POLITIQUE</div>
+                        <h1 class="hero-title">Les Grands Débats de l'Année 2026</h1>
+                        <p class="hero-subtitle">Analyse exclusive des enjeux politiques qui façonnent notre avenir</p>
+                        <a href="#" class="hero-btn">
+                            <i class="fas fa-play-circle me-2"></i> Voir le débat
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 2 - Sport -->
+            <div class="carousel-item">
+                <div class="carousel-image" style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1920&h=800&q=80');">
+                    <div class="carousel-caption">
+                        <div class="hero-tag">SPORT</div>
+                        <h1 class="hero-title">Championnat National 2026</h1>
+                        <p class="hero-subtitle">Suivez en direct les matchs décisifs de la saison</p>
+                        <a href="#" class="hero-btn">
+                            <i class="fas fa-tv me-2"></i> Regarder en direct
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 3 - Culture -->
+            <div class="carousel-item">
+                <div class="carousel-image" style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1920&h=800&q=80');">
+                    <div class="carousel-caption">
+                        <div class="hero-tag">CULTURE</div>
+                        <h1 class="hero-title">Festival des Arts Contemporains</h1>
+                        <p class="hero-subtitle">Découvrez les talents émergents de la scène artistique</p>
+                        <a href="#" class="hero-btn">
+                            <i class="fas fa-ticket-alt me-2"></i> Réserver maintenant
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 4 - Musique -->
+            <div class="carousel-item">
+                <div class="carousel-image" style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1920&h=800&q=80');">
+                    <div class="carousel-caption">
+                        <div class="hero-tag">MUSIQUE</div>
+                        <h1 class="hero-title">Concert Exclusif en Streaming</h1>
+                        <p class="hero-subtitle">Vivez l'expérience musicale depuis chez vous</p>
+                        <a href="#" class="hero-btn">
+                            <i class="fas fa-music me-2"></i> Écouter maintenant
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Contrôles -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Précédent</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Suivant</span>
+        </button>
+    </div>
+</section>
+
+    <main class="container">
+        <h2 class="section-title">Actualités Récentes</h2>
+        <p class="section-subtitle">Découvrez les dernières nouvelles et analyses sur les sujets les plus importants de l'actualité.</p>
+
+        <!-- Grille d'actualités - TOUTES LES CARTES DE MÊME TAILLE -->
+        <div class="news-grid" id="newsGrid">
+            <!-- Les actualités seront insérées ici via JS -->
+        </div>
+    </main>
+
+    <!-- Modal pour afficher les articles complets -->
+    <div class="modal" id="newsModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <div class="modal-meta">
+                    <span id="modalDate"></span>
+                    <span id="modalCategory"></span>
+                    <span id="modalAuthor"></span>
+                </div>
+            </div>
+            <div class="modal-body">
+                <img id="modalImage" src="" alt="" class="modal-image">
+                <div class="modal-text" id="modalDescription"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Navigation rapide -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Navigation rapide</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-chevron-right me-2"></i>Accueil</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Tous les programmes</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Direct</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Replay</a></li>
+                        <li><a href="login.html"><i class="fas fa-chevron-right me-2"></i>Mon compte</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Plan du site</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact & Support -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Contact & Support</h5>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-envelope me-3"></i>tokomiwapi@gmail.com</li>
+                        <li><i class="fas fa-phone me-3"></i> +21655550359</li>
+                        <li><i class="fas fa-headset me-3"></i> Support technique</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-outline-light btn-sm mt-3">
+                        <i class="fas fa-comment-dots me-2"></i>Formulaire de contact
+                    </a>
+                </div>
+
+                <!-- Mentions légales -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Mentions légales</h5>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-gavel me-2"></i>Conditions d'utilisation</a></li>
+                        <li><a href="#"><i class="fas fa-shield-alt me-2"></i>Politique de confidentialité</a></li>
+                        <li><a href="#"><i class="fas fa-cookie me-2"></i>Gestion des cookies</a></li>
+                        <li><a href="#"><i class="fas fa-balance-scale me-2"></i>Mentions légales</a></li>
+                        <li><a href="#"><i class="fas fa-universal-access me-2"></i>Accessibilité</a></li>
+                    </ul>
+                </div>
+
+                <!-- Réseaux sociaux -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Suivez-nous</h5>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon youtube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-icon linkedin"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon tiktok"><i class="fab fa-tiktok"></i></a>
+                    </div>
+
+                    <div class="app-download mt-4">
+                        <p class="mb-2">Téléchargez notre app</p>
+                        <div class="d-flex">
+                            <a href="#" class="btn btn-dark btn-sm me-2">
+                                <i class="fab fa-apple me-1"></i> App Store
+                            </a>
+                            <a href="#" class="btn btn-dark btn-sm">
+                                <i class="fab fa-google-play me-1"></i> Play Store
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer bottom -->
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-satellite-dish fa-2x me-3"></i>
+                        <div>
+                            <div class="brand-text">Tokomi <span class="highlight">Wapi</span>TV</div>
+                            <p class="footer-copyright mb-0">© 2024 Tous droits réservés</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="language-selector mt-3 mt-md-0">
+                        <select class="form-select form-select-sm d-inline-block w-auto">
+                            <option selected>Français</option>
+                            <option>English</option>
+                            <option>Español</option>
+                            <option>العربية</option>
+                        </select>
+                        <button class="btn btn-link btn-sm" id="backToTop" style="color: var(--primary);">
+                            <i class="fas fa-arrow-up me-1"></i>Retour en haut
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Video.js -->
+    <script src="https://vjs.zencdn.net/8.6.1/video.min.js"></script>
+    <!-- Custom JavaScript -->
+     <script>
+        // Données des actualités
+        const newsData = [
+            {
+                id: 1,
+                title: "Le Grand Débat sur les Réformes Politiques en Europe",
+                description: "Les leaders européens se réunissent cette semaine pour discuter des réformes politiques majeures qui pourraient redéfinir les relations internationales.",
+                fullDescription: "Les leaders européens se réunissent cette semaine pour discuter des réformes politiques majeures qui pourraient redéfinir les relations internationales. Les experts analysent les implications pour la souveraineté nationale et la coopération transnationale.<br><br>Le sommet, qui se tient à Bruxelles, aborde des questions cruciales telles que la migration, la politique environnementale et la sécurité collective. Les décisions prises lors de cette réunion auront un impact durable sur la structure politique du continent.",
+                date: "06 Janvier 2026",
+                category: "politique",
+                image: "https://i.ytimg.com/vi/sJ_Xk3WHsq0/maxresdefault.jpg",
+                author: "Marie Dubois"
+            },
+            {
+                id: 2,
+                title: "Nouvelles Tendances Musicales 2026 : La Révolution Digitale",
+                description: "L'industrie musicale connaît une transformation radicale avec l'émergence de nouveaux genres et technologies numériques innovantes.",
+                fullDescription: "L'industrie musicale connaît une transformation radicale avec l'émergence de nouveaux genres et technologies. Les artistes indépendants utilisent désormais l'IA pour créer des œuvres innovantes qui défient les catégories traditionnelles.<br><br>Les festivals virtuels attirent des millions de spectateurs, tandis que les NFT musicaux redéfinissent la propriété artistique. Cette année promet d'être un tournant pour la création musicale mondiale.",
+                date: "05 Janvier 2026",
+                category: "culture",
+                image: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=800&h=450&q=80",
+                author: "Jean Martin"
+            },
+            {
+                id: 3,
+                title: "Éducation : Les Défis des Réformes Numériques",
+                description: "L'intégration des technologies avancées dans les systèmes éducatifs soulève des questions cruciales sur l'équité et l'efficacité.",
+                fullDescription: "L'intégration des technologies avancées dans les systèmes éducatifs soulève des questions cruciales sur l'équité et l'efficacité. Les établissements scolaires doivent équilibrer innovation pédagogique et accessibilité pour tous les élèves.<br><br>Les nouvelles plateformes d'apprentissage personnalisé montrent des résultats prometteurs, avec des améliorations notables dans l'engagement des étudiants et les résultats académiques.",
+                date: "04 Janvier 2026",
+                category: "culture",
+                image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&h=450&q=80",
+                author: "Sophie Laurent"
+            },
+            {
+                id: 4,
+                title: "Perspectives Économiques 2026 : Croissance et Incertitudes",
+                description: "Les analystes économiques prévoient une croissance modérée pour 2026, malgré les incertitudes géopolitiques persistantes.",
+                fullDescription: "Les analystes économiques prévoient une croissance modérée pour 2026, malgré les incertitudes géopolitiques persistantes. Les secteurs technologique et énergétique devraient être les moteurs principaux de cette expansion.<br><br>Les marchés émergents présentent des opportunités intéressantes, notamment en Asie du Sud-Est et en Afrique, où la croissance démographique et l'urbanisation rapide créent de nouvelles dynamiques économiques.",
+                date: "03 Janvier 2026",
+                category: "economie",
+                image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&h=450&q=80",
+                author: "Thomas Bernard"
+            },
+            {
+                id: 5,
+                title: "L'Intelligence Artificielle Révolutionne la Médecine",
+                description: "Les avancées en intelligence artificielle transforment le diagnostic et le traitement des maladies avec une précision remarquable.",
+                fullDescription: "Les avancées récentes en intelligence artificielle transforment radicalement le diagnostic et le traitement des maladies. Des algorithmes sophistiqués peuvent désormais détecter des pathologies complexes avec une précision surpassant celle des experts humains.<br><br>Les applications cliniques se multiplient, promettant une médecine plus personnalisée et accessible. Par exemple, des systèmes d'IA sont utilisés pour analyser des images médicales, prédire l'évolution des maladies.",
+                date: "02 Janvier 2026",
+                category: "technologie",
+                image: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=800&h=450&q=80",
+                author: "Dr. Camille Leroy"
+            },
+            {
+                id: 6,
+                title: "L'Art Numérique Conquiert les Grandes Institutions",
+                description: "Les musées traditionnels intègrent de plus en plus d'œuvres numériques dans leurs collections permanentes.",
+                fullDescription: "Les musées et galeries traditionnels intègrent de plus en plus d'œuvres numériques et interactives dans leurs collections permanentes, marquant une transformation profonde du paysage artistique contemporain.<br><br>Les artistes numériques contemporains créent des expériences immersives qui interrogent notre relation à la technologie et à la réalité. Des installations utilisant la réalité augmentée, l'intelligence artificielle générative.",
+                date: "01 Janvier 2026",
+                category: "culture",
+                image: "https://images.unsplash.com/photo-1542744095-fcf48d80b0fd?auto=format&fit=crop&w=800&h=450&q=80",
+                author: "Élise Petit"
+            },
+            {
+                id: 7,
+                title: "Innovations dans les Énergies Renouvelables",
+                description: "De nouvelles technologies rendent l'énergie solaire et éolienne plus efficace et abordable que jamais.",
+                fullDescription: "Les avancées technologiques dans le domaine des énergies renouvelables transforment rapidement le paysage énergétique mondial. Les panneaux solaires de nouvelle génération atteignent des niveaux d'efficacité records, tandis que les éoliennes offshore produisent de l'électricité à des coûts compétitifs.<br><br>Ces innovations permettent une transition énergétique plus rapide vers des sources durables, réduisant la dépendance aux combustibles fossiles.",
+                date: "31 Décembre 2025",
+                category: "technologie",
+                image: "https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=800&h=450&q=80",
+                author: "Marc Dupont"
+            },
+            {
+                id: 8,
+                title: "L'Avenir du Travail après la Pandémie",
+                description: "Le modèle hybride de travail s'impose comme la nouvelle norme dans de nombreuses entreprises.",
+                fullDescription: "La pandémie a accéléré une transformation profonde du monde du travail, avec l'adoption massive du télétravail et des modèles hybrides. Les entreprises réinventent leurs espaces de travail et leurs politiques pour s'adapter à cette nouvelle réalité.<br><br>Cette évolution pose des défis en termes de collaboration, de bien-être des employés et de gestion des équipes à distance, mais offre également de nouvelles opportunités en matière de flexibilité et d'équilibre vie professionnelle-vie personnelle.",
+                date: "30 Décembre 2025",
+                category: "economie",
+                image: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&h=450&q=80",
+                author: "Laura Moreau"
+            }
+        ];
+
+        // Références aux éléments DOM
+        const newsGrid = document.getElementById('newsGrid');
+        const modal = document.getElementById('newsModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDescription = document.getElementById('modalDescription');
+        const modalImage = document.getElementById('modalImage');
+        const modalClose = document.getElementById('modalClose');
+        const modalDate = document.getElementById('modalDate');
+        const modalCategory = document.getElementById('modalCategory');
+        const modalAuthor = document.getElementById('modalAuthor');
+
+        // Fonction pour créer une carte d'actualité
+        function createNewsCard(news) {
+            const card = document.createElement('div');
+            card.className = 'news-card';
+            
+            const categoryLabels = {
+                'politique': 'Politique',
+                'economie': 'Économie',
+                'culture': 'Culture',
+                'technologie': 'Technologie'
+            };
+            
+            card.innerHTML = `
+                <div class="news-image">
+                    <img src="${news.image}" alt="${news.title}" loading="lazy">
+                    <div class="news-category">${categoryLabels[news.category] || 'Général'}</div>
+                </div>
+                <div class="news-content">
+                    <div class="news-date">
+                        <i class="far fa-calendar"></i> ${news.date}
+                    </div>
+                    <h3 class="news-title">${news.title}</h3>
+                    <p class="news-excerpt">${news.description}</p>
+                    <div class="news-footer">
+                        <div class="news-author">
+                            <div class="author-avatar">${news.author.charAt(0)}</div>
+                            <div class="author-name">${news.author}</div>
+                        </div>
+                        <button class="btn-read-more" data-id="${news.id}">
+                            Lire la suite <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        // Fonction pour afficher tous les articles
+        function displayArticles() {
+            newsGrid.innerHTML = '';
+            
+            newsData.forEach(news => {
+                const card = createNewsCard(news);
+                card.dataset.id = news.id;
+                newsGrid.appendChild(card);
+            });
+            
+            // Ajouter des événements aux boutons "Lire la suite"
+            document.querySelectorAll('.btn-read-more').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = parseInt(e.currentTarget.dataset.id);
+                    const article = newsData.find(news => news.id === id);
+                    openModal(article);
+                });
+            });
+        }
+
+        // Fonction pour ouvrir le modal
+        function openModal(article) {
+            const categoryLabels = {
+                'politique': 'Politique',
+                'economie': 'Économie',
+                'culture': 'Culture',
+                'technologie': 'Technologie'
+            };
+            
+            modalTitle.textContent = article.title;
+            modalDescription.innerHTML = article.fullDescription;
+            modalImage.src = article.image;
+            modalImage.alt = article.title;
+            modalDate.innerHTML = `<i class="far fa-calendar"></i> ${article.date}`;
+            modalCategory.innerHTML = `<i class="fas fa-tag"></i> ${categoryLabels[article.category] || 'Général'}`;
+            modalAuthor.innerHTML = `<i class="fas fa-user"></i> ${article.author}`;
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Fonction pour fermer le modal
+        function closeModal() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Fermer le modal
+        modalClose.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Initialiser l'affichage des articles
+        displayArticles();
+
+        // Animation au défilement
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observer les cartes d'actualités pour l'animation
+        setTimeout(() => {
+            document.querySelectorAll('.news-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+        }, 100);
+
+        // Ajout d'un effet de défilement pour la navbar
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Initialisation du carousel avec autoplay
+    document.addEventListener('DOMContentLoaded', function() {
+        const heroCarousel = new bootstrap.Carousel(document.getElementById('heroCarousel'), {
+            interval: 3000,
+            wrap: true,
+            pause: false
+        });
+        
+        // Pause au survol
+        const carouselElement = document.getElementById('heroCarousel');
+        carouselElement.addEventListener('mouseenter', () => {
+            heroCarousel.pause();
+        });
+        
+        carouselElement.addEventListener('mouseleave', () => {
+            heroCarousel.cycle();
+        });
+    });
+     </script>
+</body>
+
+</html>
